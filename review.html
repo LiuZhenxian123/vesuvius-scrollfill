@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScrollFill · CT review</title>
+<style>
+*{box-sizing:border-box}body{background:#101820;color:#e7edf0;max-width:1340px;margin:0 auto;padding:3.5vw;font:16px/1.48 system-ui,sans-serif}
+header,nav,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:22px;letter-spacing:-.5px}h2{font-size:25px;font-weight:550}header{padding-bottom:22px;border-bottom:1px solid #34414d}nav{margin:23px 0 12px}
+button,select{font:inherit;border:1px solid #41515d;color:inherit;background:#1d2b37;border-radius:6px;padding:7px 13px;cursor:pointer}button:hover,select:hover{border-color:#9fcad3}button:disabled{opacity:.4}
+#save{background:#99f0cd;color:#092a25;border:0;font-weight:600}#zone{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:23px 0 10px}canvas{display:block;background:#080d11;width:100%;height:auto;image-rendering:pixelated}label{display:flex;gap:8px;align-items:center}
+input{accent-color:#5ed2ab}input[type=range]{min-width:130px;flex:1}input[type=checkbox]{width:20px;height:20px}p,span{color:#b0c1ce}#zone p{padding:8px 0}#xyz{font:14px ui-monospace,monospace}footer{margin-top:25px;border-top:1px solid #34414d;padding:24px 0}small{color:#a6bbc7}b{color:#79eabf;font-weight:600}
+@media(max-width:720px){#zone{grid-template-columns:1fr}body{padding:18px}button,select{font-size:14px}}
+</style>
+<header><h1>ScrollFill <span> / Local CT review</span></h1><button id="save">Export decisions</button></header>
+<section id="body">
+<nav><h2 id="name"></h2><div class="bar"><button id="prev">← Previous</button><button id="next">Next →</button></div></nav>
+<p id="xyz"></p>
+<div id="zone">
+<div><canvas width="256" height="256"></canvas><p>CT signal</p></div>
+<div><canvas width="256" height="256"></canvas><p>Input label</p></div>
+<div><canvas width="256" height="256"></canvas><p>Proposed repair</p></div>
+</div>
+<div class="bar"><select id="axis" aria-label="Slice plane"><option value="0">Axial · Z</option><option value="1">Coronal · Y</option><option value="2">Sagittal · X</option></select>
+<input type="range" id="slice" aria-label="Slice index"><span id="pos"></span><button id="reset">Jump to patch</button></div>
+<footer><label><input type="checkbox" id="pick">Accept this entire 3D patch</label><b id="total"></b></footer>
+<small>Blue marks the source label, green marks additions, and violet marks ignored regions. Each view shows one plane through the same volume. Check neighboring slices before accepting. Only checked patches are exported. Changes stay in this tab until you export them.</small>
+</section>
+<script>
+const data=/*PAYLOAD*/null;
+const by=id=>document.getElementById(id), accepted=new Set(), panels=[...document.querySelectorAll('canvas')];
+let i=0, tag, ct;
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function draw(){
+ const p=data.cases[i],a=Number(by('axis').value),k=Number(by('slice').value),[r,c]=[0,1,2].filter(j=>j!==a),m=Math.max(p.shape[r],p.shape[c]);
+ by('pos').textContent='ZYX'[a]+' = '+(p.origin[a]+k);
+ panels.forEach((panel,j)=>{
+   panel.width=m;panel.height=m;
+   const ctx=panel.getContext('2d'), im=ctx.createImageData(m,m), pt=[0,0,0];pt[a]=k;
+   for(let y=0;y<p.shape[r];y++)for(let x=0;x<p.shape[c];x++){
+     pt[r]=y; pt[c]=x;
+     const z=(pt[0]*p.shape[1]+pt[1])*p.shape[2]+pt[2];
+     const l=tag[z], g=Math.min(255,Math.round(ct[z]*255/190));
+     let col=[g,g,g];
+     if(j&&l===1)col=[38,166,229].map(v=>.69*v+.31*g);
+     if(j&&l===2)col=[115,84,148].map(v=>.50*v+.50*g);
+     if(j===2&&l===3)col=[63,245,172];
+     im.data.set([...col,255],4*((y+Math.floor((m-p.shape[r])/2))*m+x+Math.floor((m-p.shape[c])/2)));
+   }
+   ctx.putImageData(im,0,0);
+ });
+}
+function count(){by('total').textContent=accepted.size+' of '+data.cases.length+' accepted'}
+function center(){
+ const p=data.cases[i],a=Number(by('axis').value);by('slice').max=p.shape[a]-1;by('slice').value=p.center[a];draw();
+}
+function openPatch(j){
+ i=j;const p=data.cases[i];tag=bytes(p.tag);ct=bytes(p.ct);
+ by('name').textContent='Patch '+(i+1)+' of '+data.cases.length;
+ by('xyz').textContent=p.count+' new voxels  ·  Crop origin Z Y X  ('+p.origin.join(', ')+')';
+ by('pick').checked=accepted.has(i);by('prev').disabled=i===0;by('next').disabled=i===data.cases.length-1;
+ count();center();
+}
+by('save').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify({id:data.id,accept:[...accepted].sort((a,b)=>a-b)})],{type:'application/json'}));
+ const link=document.createElement('a'); link.href=url;link.download='choices.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+by('prev').onclick=()=>openPatch(i-1);by('next').onclick=()=>openPatch(i+1);
+by('pick').onchange=()=>{if(by('pick').checked)accepted.add(i);else accepted.delete(i);count()};
+by('slice').oninput=draw;by('axis').onchange=center;by('reset').onclick=center;
+if(!data) {by("body").textContent="Run review.py with your labels, additions and CT to build the review page.";by("save").disabled=true;} else if(data.cases.length)openPatch(0);else by('body').textContent='No additions were proposed.';
+</script></html>
