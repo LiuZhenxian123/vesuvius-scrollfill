@@ -15,7 +15,7 @@ BASE = "https://huggingface.co/buckets/scrollprize/datasets/resolve/surfaces/kag
 
 def verify(path, expected):
     a = tifffile.imread(path)
-    if a.shape != (320, 320, 320) or str(a.dtype) != "uint8":
+    if a.shape not in ((256, 256, 256), (320, 320, 320)) or str(a.dtype) != "uint8":
         raise ValueError("Unexpected grid or type")
     if hashlib.sha256(a.tobytes()).hexdigest() != expected:
         raise ValueError(f"Decoded array differs from the benchmark for {path}")

@@ -1,0 +1,262 @@
+{
+  "crops": 24,
+  "window_width": 49,
+  "methods": {
+    "ScrollFill": {
+      "all": {
+        "cases": 280,
+        "majority": 228,
+        "exact_mask": 14,
+        "hidden": 16792,
+        "restored": 11057,
+        "other_additions": 1179,
+        "clean_control_additions": 0,
+        "incremental_other": 1179,
+        "voxel_recall": 0.6584683182467842,
+        "agreement_on_additions": 0.9036449820202681
+      },
+      "by_shape": {
+        "small": {
+          "cases": 71,
+          "majority": 64,
+          "exact_mask": 5,
+          "hidden": 1696,
+          "restored": 1310,
+          "other_additions": 201,
+          "clean_control_additions": 0,
+          "incremental_other": 201,
+          "voxel_recall": 0.7724056603773585,
+          "agreement_on_additions": 0.8669755129053607
+        },
+        "medium": {
+          "cases": 71,
+          "majority": 53,
+          "exact_mask": 0,
+          "hidden": 4964,
+          "restored": 2972,
+          "other_additions": 330,
+          "clean_control_additions": 0,
+          "incremental_other": 330,
+          "voxel_recall": 0.5987107171635777,
+          "agreement_on_additions": 0.9000605693519079
+        },
+        "slot": {
+          "cases": 69,
+          "majority": 55,
+          "exact_mask": 5,
+          "hidden": 4002,
+          "restored": 2690,
+          "other_additions": 362,
+          "clean_control_additions": 0,
+          "incremental_other": 362,
+          "voxel_recall": 0.6721639180409795,
+          "agreement_on_additions": 0.8813892529488859
+        },
+        "ragged": {
+          "cases": 69,
+          "majority": 56,
+          "exact_mask": 4,
+          "hidden": 6130,
+          "restored": 4085,
+          "other_additions": 286,
+          "clean_control_additions": 0,
+          "incremental_other": 286,
+          "voxel_recall": 0.666394779771615,
+          "agreement_on_additions": 0.9345687485701213
+        }
+      }
+    },
+    "proposals": {
+      "all": {
+        "cases": 280,
+        "majority": 241,
+        "exact_mask": 0,
+        "hidden": 16792,
+        "restored": 12347,
+        "other_additions": 100388,
+        "clean_control_additions": 100734,
+        "incremental_other": 0,
+        "voxel_recall": 0.7352906145783706,
+        "agreement_on_additions": 0.10952233113052734
+      },
+      "by_shape": {
+        "small": {
+          "cases": 71,
+          "majority": 68,
+          "exact_mask": 0,
+          "hidden": 1696,
+          "restored": 1401,
+          "other_additions": 24932,
+          "clean_control_additions": 24965,
+          "incremental_other": 0,
+          "voxel_recall": 0.8260613207547169,
+          "agreement_on_additions": 0.053203205103862075
+        },
+        "medium": {
+          "cases": 71,
+          "majority": 56,
+          "exact_mask": 0,
+          "hidden": 4964,
+          "restored": 3427,
+          "other_additions": 22925,
+          "clean_control_additions": 23009,
+          "incremental_other": 0,
+          "voxel_recall": 0.6903706688154714,
+          "agreement_on_additions": 0.1300470552519733
+        },
+        "slot": {
+          "cases": 69,
+          "majority": 59,
+          "exact_mask": 0,
+          "hidden": 4002,
+          "restored": 3052,
+          "other_additions": 26315,
+          "clean_control_additions": 26415,
+          "incremental_other": 0,
+          "voxel_recall": 0.7626186906546727,
+          "agreement_on_additions": 0.10392617563932305
+        },
+        "ragged": {
+          "cases": 69,
+          "majority": 58,
+          "exact_mask": 0,
+          "hidden": 6130,
+          "restored": 4467,
+          "other_additions": 26216,
+          "clean_control_additions": 26345,
+          "incremental_other": 0,
+          "voxel_recall": 0.7287112561174551,
+          "agreement_on_additions": 0.1455855033732034
+        }
+      }
+    },
+    "closing1": {
+      "all": {
+        "cases": 280,
+        "majority": 0,
+        "exact_mask": 0,
+        "hidden": 16792,
+        "restored": 1626,
+        "other_additions": 61749,
+        "clean_control_additions": 62066,
+        "incremental_other": 0,
+        "voxel_recall": 0.09683182467841829,
+        "agreement_on_additions": 0.02565680473372781
+      },
+      "by_shape": {
+        "small": {
+          "cases": 71,
+          "majority": 0,
+          "exact_mask": 0,
+          "hidden": 1696,
+          "restored": 224,
+          "other_additions": 15547,
+          "clean_control_additions": 15572,
+          "incremental_other": 0,
+          "voxel_recall": 0.1320754716981132,
+          "agreement_on_additions": 0.014203284509542832
+        },
+        "medium": {
+          "cases": 71,
+          "majority": 0,
+          "exact_mask": 0,
+          "hidden": 4964,
+          "restored": 159,
+          "other_additions": 14672,
+          "clean_control_additions": 14740,
+          "incremental_other": 0,
+          "voxel_recall": 0.03203062046736503,
+          "agreement_on_additions": 0.010720787539612973
+        },
+        "slot": {
+          "cases": 69,
+          "majority": 0,
+          "exact_mask": 0,
+          "hidden": 4002,
+          "restored": 596,
+          "other_additions": 15719,
+          "clean_control_additions": 15822,
+          "incremental_other": 0,
+          "voxel_recall": 0.1489255372313843,
+          "agreement_on_additions": 0.03653079987741342
+        },
+        "ragged": {
+          "cases": 69,
+          "majority": 0,
+          "exact_mask": 0,
+          "hidden": 6130,
+          "restored": 647,
+          "other_additions": 15811,
+          "clean_control_additions": 15932,
+          "incremental_other": 0,
+          "voxel_recall": 0.10554649265905383,
+          "agreement_on_additions": 0.03931218860128813
+        }
+      }
+    },
+    "closing3": {
+      "all": {
+        "cases": 280,
+        "majority": 244,
+        "exact_mask": 0,
+        "hidden": 16792,
+        "restored": 12553,
+        "other_additions": 970236,
+        "clean_control_additions": 976637,
+        "incremental_other": 0,
+        "voxel_recall": 0.7475583611243449,
+        "agreement_on_additions": 0.01277283323276919
+      },
+      "by_shape": {
+        "small": {
+          "cases": 71,
+          "majority": 68,
+          "exact_mask": 0,
+          "hidden": 1696,
+          "restored": 1437,
+          "other_additions": 271740,
+          "clean_control_additions": 272146,
+          "incremental_other": 0,
+          "voxel_recall": 0.8472877358490566,
+          "agreement_on_additions": 0.005260325722882966
+        },
+        "medium": {
+          "cases": 71,
+          "majority": 57,
+          "exact_mask": 0,
+          "hidden": 4964,
+          "restored": 3475,
+          "other_additions": 193257,
+          "clean_control_additions": 194610,
+          "incremental_other": 0,
+          "voxel_recall": 0.7000402900886382,
+          "agreement_on_additions": 0.01766362360978387
+        },
+        "slot": {
+          "cases": 69,
+          "majority": 60,
+          "exact_mask": 0,
+          "hidden": 4002,
+          "restored": 3092,
+          "other_additions": 236235,
+          "clean_control_additions": 238544,
+          "incremental_other": 0,
+          "voxel_recall": 0.7726136931534233,
+          "agreement_on_additions": 0.012919561938268561
+        },
+        "ragged": {
+          "cases": 69,
+          "majority": 59,
+          "exact_mask": 0,
+          "hidden": 6130,
+          "restored": 4549,
+          "other_additions": 269004,
+          "clean_control_additions": 271337,
+          "incremental_other": 0,
+          "voxel_recall": 0.7420880913539968,
+          "agreement_on_additions": 0.0166293186329523
+        }
+      }
+    }
+  }
+}

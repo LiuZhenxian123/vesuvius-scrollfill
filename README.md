@@ -56,6 +56,19 @@ Full discovery suggested 1,597 added voxels overall. **1,016 of those lie outsid
 
 [Per-site decisions and baseline fractions](results/reviewed.csv) · [Whole-volume changes and input digests](results/volumes.csv) · [Reproduce and inspect controls](BENCHMARK.md)
 
+## Finding artificial holes without a supplied mask
+
+A follow-up test used 24 additional public label crops. We hid 280 small patches and gave the unchanged repair code only the damaged 49³ windows. It restored more than half the missing voxels at **228 of 280** sites. Just **14** outputs matched the exact deletion mask. Always inspect the contours.
+
+| Method | Sites over half restored | Hidden voxels restored | Additions outside the deletion | Additions on clean controls |
+|---|---:|---:|---:|---:|
+| All per-component proposals | 241 | 12,347 | 100,388 | 100,734 |
+| ScrollFill | 228 | 11,057 | 1,179 | 0 |
+
+The filter traded coverage for fewer changes outside the artificial holes. It recovered 65.85% of the 16,792 withheld voxels. Of all suggested additions, 90.36% coincided with the deletion. The original labels are a reference for this experiment only. They can have their own defects. These selected artificial cases do not establish accuracy on unseen natural gaps.
+
+[Reproduce the comparison](BENCHMARK.md#end-to-end-discovery-check) · [Aggregate measurements](results/discovery.json)
+
 ## How it works
 
 1. For each connected surface, propose background additions from a cubic closing with radius 3, or take a supplied mask. Split candidates with 26-connectivity. Defer candidates over 4,096 voxels.

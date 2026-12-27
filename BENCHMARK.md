@@ -43,3 +43,28 @@ The following tests supply candidate masks directly. They probe the filter and d
 Two leaves joined at two bridges can form a tunnel. Filling the central gap reduces the tunnel count while damaging the separation. The synthetic grid varies thickness, gap, slope and curvature. An early version suggested filling 9 of the 96, all on one-voxel leaves. The pre-existing rim check was added in response. Those cases are development controls. The [additional rotation sweep](results/rotated.csv) varies rotation, gap, thickness, width, offset and curvature after the rule was fixed. These artificial shapes share a construction and cannot stand in for 192 independent papyrus specimens.
 
 The next useful external check would be blinded review of new naturally occurring pockets, followed by a held-out surface-training comparison. No such training was run for this release.
+
+## End-to-end discovery check
+
+This follow-up uses the original repair code from commit c6bc4df. It was run after development. The 24 [additional input labels](benchmark/discovery_inputs.csv) share no filenames or decoded-array digests with the original benchmark. The public file names do not establish whether the physical rolls or scan regions overlap. No scans or source labels are distributed here.
+
+```bash
+python -m benchmark.discovery inputs --fetch --out output/discovery
+```
+
+The command downloads about 22 MB of label TIFFs if missing. It verifies their array digests, then writes sites.csv and summary.json in a new output directory. Omit --fetch for a local rerun. Compare the latter file with [the recorded summary](results/discovery.json). The fetching check accepts both 256³ and 320³ grids. The selection has one 256³ and 23 larger crops. For reproducibility use the same package versions as the inputs section.
+
+* We sampled 24 paths without replacement from the sorted public label listing using Python's random.Random with seed 12272026. We excluded the first benchmark, all earlier review crop IDs and files of at least 2,000,000 bytes. This compressed-size restriction can bias the sample toward simpler labels. The manifest fixes the exact input set.
+* In manifest order, NumPy generators use seeds 473201 through 473224. For each crop the test draws up to 500 foreground centers and accepts up to 12 non-overlapping 49³ windows. It excludes ignore voxels within radius 10 of the center. It deletes one connected subset of the contacted sheet. The selected component must begin with no tunnel or enclosed void and retain exactly one component with one tunnel and no void afterwards. The windows came from a range of 6 to 12 sites per crop.
+* Deletions cycle through spheres of radii 2 and 3, a rounded slot in a random direction and a radius-3 core with a partial irregular shell. The scorer keeps the mask separate from every repair method. Each method also runs on the same window before deletion. Both runs receive only a label window.
+* The closest control accepts every addition from the same per-component proposal generator, without geometry or topology filtering. Two additional comparisons close the entire foreground with cubic radii 1 and 3. Their different proposal mechanism can connect nearby components. The results file reports all four methods for every shape.
+* A majority restoration covers more than half of the removed voxels. Exact recovery requires every hidden voxel and no other addition. The denominator for voxel recall is the total number hidden. Agreement on additions divides the recovered count by all proposed additions. Other additions count everything outside the known mask, even if also made on the unmodified control. The incremental count excludes such shared additions. The original background can itself be wrong.
+
+| Artificial defect | Windows | ScrollFill majority restorations |
+|---|---:|---:|
+| Radius 2 | 71 | 64 |
+| Radius 3 | 71 | 53 |
+| Slot | 69 | 55 |
+| Irregular | 69 | 56 |
+
+The selection criteria favor simple local topology. A clean control denotes the original window before the artificial deletion. Neither its original correctness nor model-training benefit was independently verified. No extra human judgments were used. OpenAI Codex assisted with the follow-up implementation, evaluation and writing. See the [main credits and data terms](README.md#sources-and-licenses).
